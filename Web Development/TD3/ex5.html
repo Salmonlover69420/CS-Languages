@@ -1,0 +1,125 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Exercise 5 - Navigation Bars</title>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0;
+            }
+
+            /* ---------- horizontal bar with a dropdown ---------- */
+            /* the bar has a fixed height instead of overflow: hidden, otherwise the dropdown would be cut off */
+            ul.topnav {
+                list-style-type: none;
+                margin: 0;
+                padding: 0;
+                height: 47px;
+                background-color: #333333;
+            }
+
+            ul.topnav li {
+                float: left;
+            }
+
+            ul.topnav li.right {
+                float: right;
+            }
+
+            ul.topnav li a {
+                display: block;
+                color: white;
+                text-align: center;
+                padding: 14px 20px;
+                text-decoration: none;
+            }
+
+            ul.topnav li a:hover {
+                background-color: #555555;
+            }
+
+            ul.topnav li a.active {
+                background-color: #4caf50;
+            }
+
+            .drop {
+                position: relative;
+            }
+
+            .drop-content {
+                display: none;
+                position: absolute;
+                background-color: #f9f9f9;
+                min-width: 180px;
+                box-shadow: 0 8px 16px gray;
+                z-index: 1;
+            }
+
+            .drop:hover .drop-content {
+                display: block;
+            }
+
+            ul.topnav .drop-content a {
+                color: black;
+            }
+
+            ul.topnav .drop-content a:hover {
+                background-color: #dddddd;
+            }
+
+            /* ---------- vertical bar ---------- */
+            ul.sidenav {
+                list-style-type: none;
+                margin: 20px;
+                padding: 0;
+                width: 200px;
+                background-color: black;
+                float: left;
+            }
+
+            ul.sidenav li a {
+                display: block;
+                color: white;
+                padding: 8px 16px;
+                text-decoration: none;
+                border-bottom: 1px solid #555555;
+            }
+
+            ul.sidenav li a:hover {
+                background-color: gray;
+                color: black;
+            }
+
+            ul.sidenav li a.active {
+                background-color: #2e75b6;
+                color: white;
+            }
+
+            .content {
+                margin-left: 260px;
+                padding: 10px 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <ul class="topnav">
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li class="drop"> <a href="#courses">Courses &#9662;</a>
+                <div class="drop-content"> <a href="#">HTML</a> <a href="#">CSS</a> <a href="#">JavaScript</a> </div>
+            </li>
+            <li class="right"><a href="#login">Login</a></li>
+        </ul>
+        <ul class="sidenav">
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="content">
+            <h2>Navigation bars</h2>
+            <p>The page has a horizontal bar at the top, with a dropdown under "Courses", and a vertical bar on the
+                left.</p>
+        </div>
+    </body>
+</html>

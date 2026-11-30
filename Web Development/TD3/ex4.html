@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .dropdown {
+                position: relative;
+                display: inline-block;
+                vertical-align: top;
+            }
+
+            div.box {
+                height: 50px;
+                width: 100px;
+                border: 1px solid black;
+                box-sizing: border-box;
+            }
+
+            .dropdown-text {
+                display: none;
+                position: absolute;
+                background-color: white;
+                padding: 10px;
+                width: 100px;
+                box-shadow: 2px 4px 8px gray;
+                z-index: 1;
+            }
+
+            .dropdown:hover .dropdown-text {
+                display: block;
+            }
+
+            button.box {
+                height: 50px;
+                width: 100px;
+                background-color: green;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            .dropdown:hover button.box,
+            button.box:hover {
+                background-color: darkgreen;
+            }
+
+            .dropdown-links {
+                display: none;
+                position: absolute;
+                background-color: white;
+                min-width: 140px;
+                padding: 0px;
+                margin: 0px;
+                list-style-type: none;
+                box-shadow: 2px 4px 8px gray;
+                z-index: 1;
+            }
+
+            .dropdown:hover .dropdown-links {
+                display: block;
+            }
+
+            .dropdown-links li {
+                display: block;
+            }
+
+            .dropdown-links a {
+                display: block;
+                padding: 8px 12px;
+                text-decoration: none;
+                color: black;
+            }
+
+            .dropdown-links a:hover {
+                background-color: lightgray;
+            }
+
+            .dropdown-img {
+                display: block;
+            }
+
+            .img-caption {
+                display: none;
+                position: absolute;
+                background-color: white;
+                box-shadow: 2px 4px 8px gray;
+                z-index: 1;
+            }
+
+            .img-caption img {
+                display: block;
+            }
+
+            .caption-text {
+                padding: 8px;
+                text-align: center;
+            }
+
+            .dropdown:hover .img-caption {
+                display: block;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- 1. Dropdown Text -->
+        <div class="dropdown">
+            <div class="box">Mouse over me!</div>
+            <div class="dropdown-text">Hello Students!</div>
+        </div>
+
+        <!-- 2. Dropdown Menu -->
+        <div class="dropdown">
+            <button class="box">Courses &#9662;</button>
+            <ul class="dropdown-links">
+                <li><a href="#">Course 1</a></li>
+                <li><a href="#">Course 2</a></li>
+                <li><a href="#">Course 3</a></li>
+            </ul>
+        </div>
+
+        <!-- 3. Dropdown Image -->
+        <div class="dropdown">
+            <img src="../Images/camel.jpg" width="120" height="80" class="dropdown-img">
+            <div class="img-caption">
+                <img src="../Images/camel.jpg" width="300" height="200">
+                <div class="caption-text">Camel</div>
+            </div>
+        </div>
+    </body>
+</html>
