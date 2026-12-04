@@ -1,5 +1,14 @@
+/*
+    Write a C++ program that creates an empty integer vector v and a vector v1 initialized with zeros (of a fixed or user-entered size), 
+    appends elements to both vectors while outputting their sizes, 
+    modifies the first two elements of v1, 
+    and prints both vectors using a display function that passes the vector by constant reference.
+*/
+
+
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
 void display(const vector<int> &v);

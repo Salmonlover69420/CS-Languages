@@ -60,7 +60,6 @@ bool isZero(vi v) {
 }
 
 bool isGraphical(vi v) {
-
     while(true) {
         sort(v.begin(), v.end(), greater<int>());
         if (!isValid(v))

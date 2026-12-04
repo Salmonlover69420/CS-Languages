@@ -1,3 +1,5 @@
+// Requires Adjacency List concept from Chapter 3
+
 #include <iostream>
 #include <vector>
 #include <algorithm>

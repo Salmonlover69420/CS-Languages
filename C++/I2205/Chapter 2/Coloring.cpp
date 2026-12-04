@@ -6,25 +6,8 @@ using namespace std;
 typedef vector<int> vi;
 typedef vector<vi> mi;
 
-// void display(mi& m) {
-//     for (int i = 0; i < m.size(); i++) {
-//         for (int j = 0; j < m[i].size(); j++) {
-//             cout << m[i][j] << " ";
-//         }
-//         cout << '\n';
-//     }
-// }
-
-void display(mi &m) { // like commented one up above but auto instead of iterative loops
-    for (auto x : m) { // selects row
-        for (auto y : x) { // checks each element of the row
-            cout << y << " "; // ends up printing the matrix
-        }
-        cout << '\n';
-    }
-}
-
 void coloring(mi &m, int i, vi &color);
+void display(mi &m);
 
 int main() {
     int n = 4; // number of elements in the color vector
@@ -80,5 +63,23 @@ void coloring(mi &m, int i, vi &color) { // i is the vertex to color, vi& color 
             color[i] = k;// assigns the color k to vertex i
             return; // exits the entire function (algorithm stops as soon as it finds the first valid color and doesnt keep searching for a better color)
         }
+    }
+}
+
+// void display(mi& m) {
+//     for (int i = 0; i < m.size(); i++) {
+//         for (int j = 0; j < m[i].size(); j++) {
+//             cout << m[i][j] << " ";
+//         }
+//         cout << '\n';
+//     }
+// }
+
+void display(mi &m) { // like commented one up above but auto instead of iterative loops
+    for (auto x : m) { // selects row
+        for (auto y : x) { // checks each element of the row
+            cout << y << " "; // ends up printing the matrix
+        }
+        cout << '\n';
     }
 }

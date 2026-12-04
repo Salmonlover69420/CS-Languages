@@ -15,6 +15,7 @@ int main() {
         { 1,0,1 },
         { 1,1,0 } 
     }; // So v0 has edge with v1 and v2, v1 with v0 and v2, v2 with v0 and v1 (so graph is a cycle, triangle)
+
     vi degree;
 
     if (degree.size() < 3) {
@@ -40,8 +41,30 @@ void DegreeVertex(matrix &a, vi &degree) {
 
 bool DiracValidation(vi degree) {
     for (int i = 0;i < degree.size();i++) {
-        if (degree[i] < degree.size() / 2.0)
+        if (degree[i] < degree.size() / 2.0) // 2.0 not 2 since that wouldn't work
             return false;
     }
+    return true;
+}
+
+// OR DIRECTLY WITHOUT VECTORS:
+bool DiracTheorem(matrix &M) {
+    if (M.size() < 3) {
+        return false;
+    }
+
+    for (int i = 0; i < M.size(); i++) {
+        int deg = 0;
+        for (int j = 0; j < M.size(); j++) {
+            if (M[i][j] == 1) {
+                deg++;
+            }
+        }
+
+        if (deg < M.size()/2.0) {
+            return false;
+        }
+    }
+
     return true;
 }
