@@ -1,0 +1,139 @@
+<html>
+    <head>
+        <style>
+            body {
+                padding-top: 5px;
+            }
+
+            li {
+                margin-bottom: 12px;
+            }
+
+            div.container {
+                display: flex;
+                padding: 1px;
+                border: 1px dashed gray;
+                margin-top: 4px;
+            }
+
+            .box {
+                width: 100px;
+                height: 60px;
+                background-color: pink;
+                border: 2px solid aqua;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .RowReverse {
+                flex-direction: row-reverse;
+            }
+
+            .ColReverse {
+                width: fit-content;
+                flex-direction: column-reverse;
+            }
+
+            .Wrap {
+                width: 312px;
+                flex-wrap: wrap;
+            }
+
+            .WrapReverse {
+                width: 312px;
+                flex-wrap: wrap-reverse;
+            }
+
+            .NoWrap {
+                width: 312px;
+                flex-wrap: nowrap;
+            }
+
+            .ColWrap {
+                height: 140px;
+                width: 330px;
+                flex-flow: column wrap;
+            }
+        </style>
+    </head>
+
+    <body>
+        <ol>
+            <li>
+                Row
+                <div class="container">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                    <div class="box">Box 4</div>
+                    <div class="box">Box 5</div>
+                </div>
+            </li>
+
+            <li>
+                Row reversed
+                <div class="container RowReverse">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                    <div class="box">Box 4</div>
+                    <div class="box">Box 5</div>
+                </div>
+            </li>
+
+            <li>
+                Column reversed
+                <div class="container ColReverse">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                </div>
+            </li>
+
+            <li>
+                Wrap (312px)
+                <div class="container Wrap">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                    <div class="box">Box 4</div>
+                    <div class="box">Box 5</div>
+                </div>
+            </li>
+
+            <li>
+                Wrap reversed (312px)
+                <div class="container WrapReverse">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                    <div class="box">Box 4</div>
+                    <div class="box">Box 5</div>
+                </div>
+            </li>
+
+            <li>
+                No wrap (312px)
+                <div class="container NoWrap">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                    <div class="box">Box 4</div>
+                    <div class="box">Box 5</div>
+                </div>
+            </li>
+
+            <li>
+                Column + wrap (140px high)
+                <div class="container ColWrap">
+                    <div class="box">Box 1</div>
+                    <div class="box">Box 2</div>
+                    <div class="box">Box 3</div>
+                    <div class="box">Box 4</div>
+                    <div class="box">Box 5</div>
+                </div>
+            </li>
+        </ol>
+    </body>
+</html>
