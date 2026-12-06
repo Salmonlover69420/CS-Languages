@@ -14,3 +14,4 @@
 // 4. cin.ignore(INT_MAX, '\n');
 //    - Discards leftover characters and '\n' from the buffer (e.g., " Doe\n" after cin >>) so they don't get skipped/read by the next getline.
 //    - Always keep '\n' as the 2nd argument—cin.ignore(INT_MAX) alone waits for EOF instead of stopping at the newline.
+//    - Put it between cin >> var and getline/cin.getline ONLY. The >> in cin leaves a '\n' in buffer and would make getline read an empty line.
