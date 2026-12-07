@@ -1,5 +1,5 @@
 /* 
-Write a recursive function that displays the reverse of an array of n characters
+    Write a recursive function that displays the reverse of an array of n characters
 */
 
 #include <iostream>

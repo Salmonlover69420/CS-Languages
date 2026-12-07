@@ -1,3 +1,8 @@
+/*
+    Write a program that lets the user input an integer array and its size, 
+    then calculate the average of the elements recursively and iteratively.
+*/
+
 #include <iostream>
 
 using namespace std;

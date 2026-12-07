@@ -1,3 +1,8 @@
+/*
+    Write a recursive C++ function to compute the number of combinations nCk.
+    (n!)/(k!(n-k)!)
+*/
+
 #include <iostream>
 
 using namespace std;

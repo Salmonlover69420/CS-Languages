@@ -1,7 +1,7 @@
 /*
-Write a recursive function that computes the nth element of the Fibonacci series
-Fib(n) = n if n <= 1
-Fib(n) = fib(n - 1) + fib(n - 2)
+    Write a recursive function that computes the nth element of the Fibonacci series
+    Fib(n) = n if n <= 1
+    Fib(n) = fib(n - 1) + fib(n - 2)
 */
 
 #include <iostream>

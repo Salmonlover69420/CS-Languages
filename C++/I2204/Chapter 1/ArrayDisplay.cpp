@@ -1,6 +1,7 @@
 /*
-Write a recursive function that displays an array of n characters
+    Write an iterative and then a recursive function that displays an array of n characters
 */
+
 #include <iostream>
 
 using namespace std;
@@ -9,7 +10,6 @@ void display_it(char tab[], int n);
 void display_rec(char tab[], int n);
 
 int main() {
-
     char tab[100];
     int n;
 
@@ -25,6 +25,7 @@ int main() {
 
     display_it(tab, n);
     cout << "\n";
+
     display_rec(tab, n);
     cout << "\n";
 
@@ -41,8 +42,10 @@ void display_it(char tab[], int n) {
 void display_rec(char tab[], int n) {
     if (n == 1)
         cout << tab[0] << " ";
+
     else {
         display_rec(tab, n - 1);
+
         cout << tab[n - 1] << " ";
     }
 }
