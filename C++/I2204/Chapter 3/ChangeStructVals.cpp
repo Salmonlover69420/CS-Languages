@@ -1,28 +1,29 @@
 /*
-    Chaging the values of the data in the struct. (Cannot be done with passing by value, similar to Swap.cpp)
+    Changing the values of the data in the struct. (Cannot be done with passing by value, similar to Swap.cpp)
 */
 
 #include <iostream>
 
 using namespace std;
 
-struct  record {
+struct record {
     int a;
     float b;
 };
 
+void fctRef(record &);
+void fctPtr(record *);
+
 int main() {
     record x;
-
-    void fctRef(record &y);
-    void fctPtr(record *);
 
     x.a = 1;
     x.b = 12.5;
 
     cout << "Before calling fct: " << x.a << " " << x.b << '\n';
-    fctRef(x);
-    // fctPtr(&x);
+    fctRef(x); // for passing by ref/val
+    // fctPtr(&x); // for passing by ptr
+
     cout << "Returning to main: " << x.a << " " << x.b << '\n';
 
     return 0;

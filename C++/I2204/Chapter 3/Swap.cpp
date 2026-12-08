@@ -35,7 +35,8 @@ int main() {
     cout << "New x: " << x << "\n"; // cucumber
     cout << "New y: " << y << "\n"; // potato
 
-    SwapPtr(&x, &y);
+    swap(x, y); // if passing by reference
+    SwapPtr(&x, &y); // if passing by ptr
 
     cout << "New x: " << x << "\n"; // potato
     cout << "New y: " << y << "\n"; // cucumber
