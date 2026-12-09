@@ -9,121 +9,130 @@ struct person {
     char gender;
 };
 
-// a
+// a)
 void inputPerson(person *p, int size) {
     for (int i = 0; i < size; i++) {
-        cout << "FOR PERSON #" << i + 1 << '\n';
-
-        cin.ignore(INT_MAX, '\n');
-        cout << "Enter the name: ";
+        cout << "For person #" << i + 1 << ":\n";
+        cout << "Enter the name of the person: ";
         getline(cin, p[i].name);
 
-        cout << "Enter the age: ";
-        cin >> p[i].age;
+        cout << "Enter the age of the person: ";
+        cin >> p[i].age;  // FIX: '.' instead of ','
 
-        cout << "Enter the gender: ";
+        cout << "Enter the person's gender: ";
         cin >> p[i].gender;
+
+        cin.ignore(INT_MAX, '\n');
     }
 }
 
-// b
+// b)
 void oldest(person *p, int size) {
     int oldest = -1, index = -1;
     for (int i = 0; i < size; i++) {
-        if (p[i].gender == 'F') {
-            if (p[i].age > oldest) {
-                oldest = p[i].age;
-                index = i;
-            }
+        if (p[i].age > oldest && p[i].gender == 'F') {
+            oldest = p[i].age;
+            index = i;
         }
     }
 
     int oldest2 = -1, index2 = -1;
     for (int i = 0; i < size; i++) {
-        if (p[i].gender == 'F' && i != index && p[i].age > oldest2) {
+        // FIX: use i != index instead of p[i].age < oldest so ties work
+        if (p[i].age > oldest2 && i != index && p[i].gender == 'F') {
             oldest2 = p[i].age;
             index2 = i;
         }
     }
 
-    if (index == -1) {
-        cout << "No females in the array.\n";
-        return;
+    if (index != -1 && index2 != -1) {
+        cout << "Two oldest females in the array:\n";
+        cout << left << setw(20) << "Name" << setw(20) << "Age" << setw(20) << "Gender" << "\n";
+        cout << left << setw(20) << p[index].name << setw(20) << p[index].age << setw(20) << p[index].gender << "\n";
+        cout << left << setw(20) << p[index2].name << setw(20) << p[index2].age << setw(20) << p[index2].gender << "\n";
     }
-
-    cout << "Two oldest females in the array:\n";
-    cout << left << setw(20) << "Name" << setw(20) << "Age" << setw(20) << "Gender" << '\n';
-    cout << left << setw(20) << p[index].name << setw(20) << p[index].age << setw(20) << p[index].gender << '\n';
-    if (index2 != -1) {
-        cout << left << setw(20) << p[index2].name << setw(20) << p[index2].age << setw(20) << p[index2].gender << '\n';
+    else if (index != -1) {  // FIX: handle when only 1 female exists
+        cout << "Only one female in the array:\n";
+        cout << left << setw(20) << "Name" << setw(20) << "Age" << setw(20) << "Gender" << "\n";
+        cout << left << setw(20) << p[index].name << setw(20) << p[index].age << setw(20) << p[index].gender << "\n";
+    }
+    else {
+        cout << "None found.\n";
     }
 }
 
-// c
+// c)
 void removeMinors(person *&p, int &size) {
-    int newSize = 0;
+    int NewSize = 0;
     for (int i = 0; i < size; i++) {
-        if (p[i].age >= 18) {
-            newSize++;
+        if (p[i].age >= 18) {  // FIX: >= 18 keeps 18-year-olds (only < 18 are minors)
+            NewSize++;
         }
     }
 
-    person *temp = nullptr;
-    if (newSize > 0) {
-        temp = new person[newSize];
-    }
-    else {
-        temp = nullptr;
+    if (NewSize == 0) {
+        delete[] p;
+        p = nullptr;
+        size = 0;
+        return;
     }
 
-    int j = 0;
+    // FIX: allocate into a temp pointer, copy into temp, delete old p, then reassign
+    person *temp = new person[NewSize];
+    int index = 0;
     for (int i = 0; i < size; i++) {
         if (p[i].age >= 18) {
-            temp[j] = p[i];
-            j++;
+            temp[index].name = p[i].name;
+            temp[index].age = p[i].age;
+            temp[index].gender = p[i].gender;
+            index++;
         }
     }
 
     delete[] p;
     p = temp;
-    size = newSize;
+    size = NewSize;  // FIX: update size by reference
 }
 
-// d
+// d)
 void copyPerson(person *p, int size, person *&female, int &femaleCount) {
-    femaleCount = 0;
+    femaleCount = 0;  // FIX: set femaleCount directly
     for (int i = 0; i < size; i++) {
-        if (p[i].gender == 'F') {
+        if (p[i].gender == 'F') {  // FIX: char literal 'F', not "F"
             femaleCount++;
         }
     }
 
-    if (femaleCount > 0) {
-        female = new person[femaleCount];
-    }
-    else {
+    if (femaleCount == 0) {
         female = nullptr;
+        return;
     }
 
-    int j = 0;
-    for (int i = 0; i < size; i++) {
+    female = new person[femaleCount];  // FIX: female, not *female
+    int index = 0;
+    for (int i = 0; i < size; i++) {   // FIX: loop up to size, not NewSize
         if (p[i].gender == 'F') {
-            female[j] = p[i];
-            j++;
+            female[index].name = p[i].name;
+            female[index].age = p[i].age;
+            female[index].gender = p[i].gender;
+            index++;
         }
     }
+    // FIX: removed delete[] female; (main will free it after using it)
 }
 
 int main() {
-    int size, femaleCount = 0;
-    person *p = nullptr, *female = nullptr;
+    person *p = nullptr;
+    int size = 0, femaleCount = 0;  // FIX: remove duplicate 'int'
+    person *female = nullptr;
 
     do {
-        cout << "Enter the size: ";
+        cout << "Enter size of array: ";
         cin >> size;
     } while (size <= 0);
 
-    p = new person[size];
+    cin.ignore(INT_MAX, '\n');  // FIX: clear '\n' left by cin >> size before first getline
+    p = new person[size];       // FIX: dynamically allocate p before calling inputPerson
 
     inputPerson(p, size);
     oldest(p, size);
@@ -131,10 +140,7 @@ int main() {
     copyPerson(p, size, female, femaleCount);
 
     delete[] p;
-    p = nullptr;
-    
     delete[] female;
-    female = nullptr;
 
     return 0;
 }
